@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>French Number Quest</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #222;
+      color: #fff;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    #game {
+      margin: 50px auto;
+      padding: 20px;
+      border: 3px solid #fff;
+      width: 500px;
+      background: #333;
+      border-radius: 10px;
+    }
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      font-size: 18px;
+      cursor: pointer;
+      border-radius: 5px;
+      border: none;
+    }
+    .correct { background: #4CAF50; color: white; }
+    .wrong { background: #f44336; color: white; }
+  </style>
+</head>
+<body>
+  <div id="game">
+    <h1>⚔️ French Number Quest ⚔️</h1>
+    <p id="question">Press Start to Begin!</p>
+    <div id="choices"></div>
+    <button onclick="startGame()">Start Game</button>
+    <p id="score">Score: 0</p>
+  </div>
+
+  <script>
+    const questions = [
+      {q: "What is 1 in French?", a: "un"},
+      {q: "What is 2 in French?", a: "deux"},
+      {q: "What is 3 in French?", a: "trois"},
+      {q: "What is 4 in French?", a: "quatre"},
+      {q: "What is 5 in French?", a: "cinq"},
+      {q: "What is 6 in French?", a: "six"},
+      {q: "What is 7 in French?", a: "sept"},
+      {q: "What is 8 in French?", a: "huit"},
+      {q: "What is 9 in French?", a: "neuf"},
+      {q: "What is 10 in French?", a: "dix"}
+    ];
+
+    let score = 0;
+    let current = 0;
+
+    function startGame() {
+      score = 0;
+      current = 0;
+      document.getElementById("score").innerText = "Score: " + score;
+      showQuestion();
+    }
+
+    function showQuestion() {
+      if (current >= questions.length) {
+        document.getElementById("question").innerText = "🎉 You defeated the Number Dragon! Final Score: " + score;
+        document.getElementById("choices").innerHTML = "";
+        return;
+      }
+
+      const q = questions[current];
+      document.getElementById("question").innerText = q.q;
+
+      // Generate choices (correct + random wrong ones)
+      let options = [q.a];
+      while (options.length < 4) {
+        let random = questions[Math.floor(Math.random() * questions.length)].a;
+        if (!options.includes(random)) options.push(random);
+      }
+      options.sort(() => Math.random() - 0.5);
+
+      const choicesDiv = document.getElementById("choices");
+      choicesDiv.innerHTML = "";
+      options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.innerText = opt;
+        btn.onclick = () => checkAnswer(opt, q.a);
+        choicesDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(choice, answer) {
+      if (choice === answer) {
+        score++;
+        document.getElementById("score").innerText = "Score: " + score;
+        alert("✅ Correct! You gain XP!");
+      } else {
+        alert("❌ Wrong! The monster attacks! Try again.");
+      }
+      current++;
+      showQuestion();
+    }
+  </script>
+</body>
+</html>
